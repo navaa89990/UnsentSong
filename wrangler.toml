@@ -1,0 +1,12 @@
+name = "sendthesongvme"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "send-the-song-db"
+# Untuk development lokal (--local), ID placeholder ini sudah cukup.
+# Ganti dengan database_id asli dari output `npx wrangler d1 create send-the-song-db` sebelum deploy production.
+database_id = "6f771684-0420-4c66-9287-d45b624c11cd"
+migrations_dir = "migrations"

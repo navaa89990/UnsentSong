@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #FAF6F0;
+    color: #2C2520;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-warm-bg text-warm-text font-sans antialiased overflow-x-clip;
+  }
+
+  ::selection {
+    background-color: rgba(184, 107, 75, 0.22);
+    color: #2C2520;
+  }
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-row {
+  contain: layout style;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  backface-visibility: hidden;
+}
+
+.marquee-track-left {
+  will-change: transform;
+  animation: marquee-left 74s linear infinite;
+}
+
+.marquee-track-right {
+  will-change: transform;
+  animation: marquee-right 80s linear infinite;
+}
+
+.marquee-row:hover .marquee-track,
+.marquee-row:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+.marquee-header-glow {
+  background: radial-gradient(
+    ellipse 70% 65% at 50% 42%,
+    rgba(255, 253, 249, 0.92) 0%,
+    rgba(250, 246, 240, 0.75) 55%,
+    rgba(250, 246, 240, 0) 100%
+  );
+}
+
+.marquee-cloud-glow {
+  background:
+    radial-gradient(
+      ellipse 44% 80% at 50% 0%,
+      rgba(255, 253, 249, 0.88) 0%,
+      rgba(250, 246, 240, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 22% 65% at 22% 10%,
+      rgba(255, 253, 249, 0.7) 0%,
+      rgba(250, 246, 240, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 22% 65% at 78% 10%,
+      rgba(255, 253, 249, 0.7) 0%,
+      rgba(250, 246, 240, 0) 100%
+    );
+}
+
+.marquee-cloud-top {
+  background: linear-gradient(
+    to bottom,
+    #FAF6F0 0%,
+    rgba(250, 246, 240, 0.94) 30%,
+    rgba(255, 253, 249, 0.68) 62%,
+    rgba(250, 246, 240, 0) 100%
+  );
+}
+
+.marquee-cloud-bottom {
+  background: linear-gradient(
+    to top,
+    #FAF6F0 0%,
+    rgba(250, 246, 240, 0.8) 45%,
+    rgba(250, 246, 240, 0) 100%
+  );
+}
+
+.marquee-fade-left {
+  background: linear-gradient(
+    to right,
+    #FAF6F0 0%,
+    rgba(250, 246, 240, 0.94) 24%,
+    rgba(250, 246, 240, 0.62) 58%,
+    rgba(250, 246, 240, 0) 100%
+  );
+}
+
+.marquee-fade-right {
+  background: linear-gradient(
+    to left,
+    #FAF6F0 0%,
+    rgba(250, 246, 240, 0.94) 24%,
+    rgba(250, 246, 240, 0.62) 58%,
+    rgba(250, 246, 240, 0) 100%
+  );
+}
